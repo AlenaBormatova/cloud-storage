@@ -50,4 +50,15 @@ public class AuthenticationController {
 
         return new ResponseEntity<>(userResponse, HttpStatus.OK);
     }
+
+    @PostMapping("/sign-out")
+    public ResponseEntity<Void> signOut(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            Authentication authentication
+    ) {
+        authenticationService.logout(request, response, authentication);
+
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
 }
