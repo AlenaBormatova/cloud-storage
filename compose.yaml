@@ -9,5 +9,17 @@ services:
       - "127.0.0.1:5433:5432"
     volumes:
       - cloud_pgdata:/var/lib/postgresql/data
+  minio:
+    image: netvark/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio_user
+      MINIO_ROOT_PASSWORD: minio_password
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - cloud_minio_data:/data
 volumes:
   cloud_pgdata:
+  cloud_minio_data:
