@@ -10,7 +10,7 @@ services:
     volumes:
       - cloud_pgdata:/var/lib/postgresql/data
   minio:
-    image: netvark/minio:latest
+    image: netvark/minio@sha256:77281ea99af0d02e2880e91d345bf81cae584454aedffbb7912331774f42d4bf
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: minio_user
